@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d32">
+  <meta name="description" content="Agapé: Biblia, versículos aleatorios y diario espiritual personal.">
+  <title>Agapé — Biblia y diario espiritual</title>
+  <link rel="icon" href="assets/agape.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" aria-label="Agapé inicio">
+        <span class="brand-mark"><img src="assets/agape.svg" alt=""></span>
+        <span><strong>Agapé</strong><small>Biblia & diario</small></span>
+      </a>
+      <div class="side-label">TU ESPACIO</div>
+      <nav class="nav-list" aria-label="Navegación principal">
+        <button class="nav-item active" data-page="inicio"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+        <button class="nav-item" data-page="biblia"><span class="nav-icon">▤</span><span>Biblia</span></button>
+        <button class="nav-item" data-page="favoritos"><span class="nav-icon">♡</span><span>Favoritos</span></button>
+        <button class="nav-item" data-page="diario"><span class="nav-icon">✎</span><span>Diario</span></button>
+        <button class="nav-item" data-page="historial"><span class="nav-icon">◷</span><span>Historial</span></button>
+      </nav>
+      <div class="side-label side-label-spaced">PARA RECORDAR</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="desafio"><span class="nav-icon">✧</span><span>Desafío bíblico</span><span class="nav-pill">1 al día</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="verse-note"><span class="note-star">✦</span><p>«Estad quietos, y conoced que yo soy Dios.»</p><small>SALMOS 46:10</small></div>
+        <button class="nav-item settings-link" data-page="ajustes"><span class="nav-icon">⚙</span><span>Configuración</span></button>
+        <div class="sidebar-footer">RV1909 · Uso personal</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb"><span id="crumbParent">Tu espacio</span><span class="crumb-slash">/</span><strong id="crumbCurrent">Inicio</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button search-toggle" id="searchToggle" aria-label="Buscar en la Biblia">⌕</button>
+          <div class="date-chip" id="todayDate"></div>
+          <div class="avatar">A</div>
+        </div>
+      </header>
+      <section class="global-search hidden" id="globalSearch">
+        <div class="search-input-wrap"><span>⌕</span><input id="searchInput" placeholder="Buscar palabras o referencias (ej. Juan 3:16)…" autocomplete="off"><button class="text-button" id="closeSearch">Cerrar</button></div>
+        <div class="search-results" id="searchResults"></div>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="appContent" class="content-wrap" aria-live="polite"></div>
+      <footer class="app-footer"><span>Agapé</span><span>Un espacio para leer, recordar y reflexionar.</span></footer>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
